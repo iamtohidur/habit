@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Task Nexus - Elite Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="cyber-grid"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">⚡</div>
+                <h1 class="logo-text">CYBER<span class="accent">TASK</span>NEXUS</h1>
+            </div>
+            <div class="system-info">
+                <div class="clock" id="systemClock">00:00:00</div>
+                <div class="status-indicator"></div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="dashboard">DASHBOARD</button>
+            <button class="nav-btn" data-tab="habits">HABITS</button>
+            <button class="nav-btn" data-tab="tasks">TASKS</button>
+            <button class="nav-btn" data-tab="work">WORK</button>
+            <button class="nav-btn" data-tab="analytics">ANALYTICS</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <!-- Stats Panel -->
+                    <div class="stats-panel">
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Current Streak</div>
+                                <div class="stat-value" id="streakCount">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✓</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Completed Today</div>
+                                <div class="stat-value" id="completedToday">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏰</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Active Reminders</div>
+                                <div class="stat-value" id="activeReminders">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-label">Total Progress</div>
+                                <div class="stat-value" id="totalProgress">0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Overview -->
+                    <div class="quick-overview">
+                        <h2 class="section-title">DAILY OVERVIEW</h2>
+                        <div class="overview-grid">
+                            <div class="overview-card habits-overview">
+                                <div class="overview-title">HABITS</div>
+                                <div class="overview-progress">
+                                    <div class="progress-ring">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="45" class="progress-background"></circle>
+                                            <circle cx="50" cy="50" r="45" class="progress-bar" id="habitsProgressCircle"></circle>
+                                        </svg>
+                                        <div class="progress-text" id="habitsProgress">0%</div>
+                                    </div>
+                                </div>
+                                <div class="overview-count" id="habitsCount">0/0</div>
+                            </div>
+                            <div class="overview-card tasks-overview">
+                                <div class="overview-title">TASKS</div>
+                                <div class="overview-progress">
+                                    <div class="progress-ring">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="45" class="progress-background"></circle>
+                                            <circle cx="50" cy="50" r="45" class="progress-bar" id="tasksProgressCircle"></circle>
+                                        </svg>
+                                        <div class="progress-text" id="tasksProgress">0%</div>
+                                    </div>
+                                </div>
+                                <div class="overview-count" id="tasksCount">0/0</div>
+                            </div>
+                            <div class="overview-card work-overview">
+                                <div class="overview-title">WORK</div>
+                                <div class="overview-progress">
+                                    <div class="progress-ring">
+                                        <svg viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="45" class="progress-background"></circle>
+                                            <circle cx="50" cy="50" r="45" class="progress-bar" id="workProgressCircle"></circle>
+                                        </svg>
+                                        <div class="progress-text" id="workProgress">0%</div>
+                                    </div>
+                                </div>
+                                <div class="overview-count" id="workCount">0/0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Reminders -->
+                    <div class="reminders-section">
+                        <h2 class="section-title">UPCOMING REMINDERS</h2>
+                        <div class="reminders-list" id="upcomingReminders">
+                            <div class="empty-state">No reminders scheduled</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habits Tab -->
+            <section id="habits" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">HABITS</h2>
+                    <button class="btn btn-add" id="addHabitBtn">
+                        <span class="btn-text">+ ADD HABIT</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+                <div class="items-grid" id="habitsList"></div>
+            </section>
+
+            <!-- Tasks Tab -->
+            <section id="tasks" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">TASKS</h2>
+                    <button class="btn btn-add" id="addTaskBtn">
+                        <span class="btn-text">+ ADD TASK</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+                <div class="items-grid" id="tasksList"></div>
+            </section>
+
+            <!-- Work Tab -->
+            <section id="work" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">WORK</h2>
+                    <button class="btn btn-add" id="addWorkBtn">
+                        <span class="btn-text">+ ADD WORK</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+                <div class="items-grid" id="workList"></div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="tab-content">
+                <h2 class="section-title">ANALYTICS & INSIGHTS</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>WEEKLY PERFORMANCE</h3>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>CATEGORY BREAKDOWN</h3>
+                        <div class="breakdown-list" id="breakdownList">
+                            <div class="breakdown-item">
+                                <span>Habits Completed</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" id="habitsBreakdown"></div>
+                                </div>
+                                <span id="habitsBreakdownVal">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Tasks Completed</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" id="tasksBreakdown"></div>
+                                </div>
+                                <span id="tasksBreakdownVal">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Work Completed</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" id="workBreakdown"></div>
+                                </div>
+                                <span id="workBreakdownVal">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card full-width">
+                        <h3>ACTIVITY HEATMAP</h3>
+                        <div class="heatmap-container" id="heatmapContainer">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit Item -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">ADD ITEM</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form class="modal-form" id="itemForm">
+                <div class="form-group">
+                    <label for="itemName">Name</label>
+                    <input type="text" id="itemName" placeholder="Enter name" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" placeholder="Enter description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemPriority">Priority</label>
+                    <select id="itemPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="itemReminder">
+                        <span class="checkbox-label">Add Reminder</span>
+                    </label>
+                </div>
+                <div class="reminder-setup" id="reminderSetup" style="display: none;">
+                    <div class="form-group">
+                        <label for="reminderTime">Reminder Time</label>
+                        <input type="time" id="reminderTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="reminderFrequency">Frequency</label>
+                        <select id="reminderFrequency">
+                            <option value="once">Once</option>
+                            <option value="daily" selected>Daily</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="modalCancel">CANCEL</button>
+                    <button type="submit" class="btn btn-submit">SAVE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reminder Setup Modal -->
+    <div class="modal" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">SET REMINDER</h2>
+                <button class="modal-close" id="reminderModalClose">&times;</button>
+            </div>
+            <form class="modal-form" id="reminderForm">
+                <div class="form-group">
+                    <label>Item</label>
+                    <div class="reminder-item-display" id="reminderItemDisplay"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reminderModalTime">Reminder Time</label>
+                    <input type="time" id="reminderModalTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="reminderModalFrequency">Frequency</label>
+                    <select id="reminderModalFrequency">
+                        <option value="once">Once</option>
+                        <option value="daily" selected>Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="reminderModalEnabled" checked>
+                        <span class="checkbox-label">Enable Reminder</span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="reminderModalCancel">CANCEL</button>
+                    <button type="submit" class="btn btn-submit">SAVE REMINDER</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Reminder Notification -->
+    <div class="reminder-notification" id="reminderNotification">
+        <div class="reminder-icon">🔔</div>
+        <div class="reminder-content">
+            <div class="reminder-title" id="reminderTitle">Reminder!</div>
+            <div class="reminder-message" id="reminderMessage">It's time for your task</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
